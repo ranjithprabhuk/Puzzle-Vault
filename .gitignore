@@ -25,3 +25,6 @@ dist-ssr
 
 # Cache
 data/.cache/
+
+# Source PDF
+book.pdf

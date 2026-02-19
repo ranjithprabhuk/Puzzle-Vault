@@ -1,0 +1,72 @@
+[
+  {
+    "id": "logic-deduction",
+    "name": "Logic & Deduction",
+    "description": "Truth-tellers, liars, and deductive reasoning puzzles",
+    "icon": "brain",
+    "color": "#6366F1"
+  },
+  {
+    "id": "probability",
+    "name": "Probability & Chance",
+    "description": "Randomness, expected values, and probabilistic reasoning",
+    "icon": "dice",
+    "color": "#EC4899"
+  },
+  {
+    "id": "counting",
+    "name": "Counting & Combinatorics",
+    "description": "Permutations, combinations, and clever counting arguments",
+    "icon": "hash",
+    "color": "#F59E0B"
+  },
+  {
+    "id": "geometry",
+    "name": "Geometry & Space",
+    "description": "Shapes, spatial reasoning, and geometric proofs",
+    "icon": "triangle",
+    "color": "#10B981"
+  },
+  {
+    "id": "number-theory",
+    "name": "Number Theory",
+    "description": "Divisibility, primes, and properties of integers",
+    "icon": "function",
+    "color": "#3B82F6"
+  },
+  {
+    "id": "strategy-games",
+    "name": "Strategy & Games",
+    "description": "Winning strategies, game theory, and competitive puzzles",
+    "icon": "gamepad",
+    "color": "#EF4444"
+  },
+  {
+    "id": "algebra",
+    "name": "Algebra & Patterns",
+    "description": "Equations, sequences, and algebraic structures",
+    "icon": "sigma",
+    "color": "#8B5CF6"
+  },
+  {
+    "id": "tricks-insights",
+    "name": "Tricks & Insights",
+    "description": "Clever observations and surprising mathematical facts",
+    "icon": "lightbulb",
+    "color": "#F97316"
+  },
+  {
+    "id": "graphs-networks",
+    "name": "Graphs & Networks",
+    "description": "Graph theory, connectivity, and network problems",
+    "icon": "network",
+    "color": "#06B6D4"
+  },
+  {
+    "id": "infinity",
+    "name": "Infinity & Limits",
+    "description": "Infinite processes, limits, and transfinite reasoning",
+    "icon": "infinity",
+    "color": "#84CC16"
+  }
+]
