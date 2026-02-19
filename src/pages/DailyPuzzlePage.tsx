@@ -131,7 +131,7 @@ export function DailyPuzzlePage() {
         {/* Puzzle Content */}
         <Card className="p-6 sm:p-8">
           <div className="font-puzzle text-base sm:text-lg leading-relaxed whitespace-pre-wrap">
-            {puzzle.content}
+            {puzzle.content || 'Puzzle text not available. Check the book for the full problem statement.'}
           </div>
         </Card>
 
@@ -174,41 +174,49 @@ export function DailyPuzzlePage() {
         )}
 
         {/* Solution */}
-        {!solutionRevealed ? (
-          <Dialog>
-            <DialogTrigger asChild>
-              <Button variant="outline" className="w-full">
-                <Eye className="w-4 h-4 mr-2" /> Reveal Solution
-              </Button>
-            </DialogTrigger>
-            <DialogContent>
-              <DialogHeader>
-                <DialogTitle>Reveal Solution?</DialogTitle>
-                <DialogDescription>Once revealed, you can't un-see the solution.</DialogDescription>
-              </DialogHeader>
-              <DialogFooter>
-                <Button variant="outline" onClick={() => revealSolution(puzzle.id)}>Show Solution</Button>
-              </DialogFooter>
-            </DialogContent>
-          </Dialog>
-        ) : (
-          <AnimatePresence>
-            <motion.div
-              initial={{ opacity: 0, filter: 'blur(8px)' }}
-              animate={{ opacity: 1, filter: 'blur(0px)' }}
-              transition={{ duration: 0.6 }}
-            >
-              <Card className="p-5 border-primary/20 bg-primary/5">
-                <div className="flex items-start gap-3">
-                  <Eye className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                  <div>
-                    <p className="text-sm font-medium text-primary mb-2">Solution</p>
-                    <div className="text-sm leading-relaxed whitespace-pre-wrap">{puzzle.solution}</div>
+        {puzzle.solution ? (
+          !solutionRevealed ? (
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button variant="outline" className="w-full">
+                  <Eye className="w-4 h-4 mr-2" /> Reveal Solution
+                </Button>
+              </DialogTrigger>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>Reveal Solution?</DialogTitle>
+                  <DialogDescription>Once revealed, you can't un-see the solution.</DialogDescription>
+                </DialogHeader>
+                <DialogFooter>
+                  <Button variant="outline" onClick={() => revealSolution(puzzle.id)}>Show Solution</Button>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
+          ) : (
+            <AnimatePresence>
+              <motion.div
+                initial={{ opacity: 0, filter: 'blur(8px)' }}
+                animate={{ opacity: 1, filter: 'blur(0px)' }}
+                transition={{ duration: 0.6 }}
+              >
+                <Card className="p-5 border-primary/20 bg-primary/5">
+                  <div className="flex items-start gap-3">
+                    <Eye className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-sm font-medium text-primary mb-2">Solution</p>
+                      <div className="text-sm leading-relaxed whitespace-pre-wrap">{puzzle.solution}</div>
+                    </div>
                   </div>
-                </div>
-              </Card>
-            </motion.div>
-          </AnimatePresence>
+                </Card>
+              </motion.div>
+            </AnimatePresence>
+          )
+        ) : (
+          <Card className="p-4 border-dashed">
+            <p className="text-sm text-muted-foreground text-center">
+              Solution available in Chapter {puzzle.solutionChapter}: {puzzle.solutionChapterName}
+            </p>
+          </Card>
         )}
 
         {/* Mark as Solved */}
