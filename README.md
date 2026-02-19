@@ -1,73 +1,93 @@
-# React + TypeScript + Vite
+# PuzzleVault
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A static web app featuring 307 mathematical puzzles from *Mathematical Puzzles* by Peter Winkler. Browse puzzles by category, reveal hints and solutions, track your progress, and tackle a new daily puzzle every day.
 
-Currently, two official plugins are available:
+**Live:** [https://ranjithprabhuk.github.io/Puzzle-Vault/](https://ranjithprabhuk.github.io/Puzzle-Vault/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- **307 Puzzles** across 10 categories with hints and full solutions
+- **Daily Puzzle** with streak tracking
+- **Progress Tracking** — mark puzzles as solved, bookmark favorites
+- **Stats & Achievements** — activity heatmap, per-category progress, unlockable badges
+- **Search** — find puzzles by title, content, or tags (Ctrl+K)
+- **Dark/Light/System Theme** with no flash on load
+- **Fully Static** — no backend, all data in JSON, progress in localStorage
+- **Responsive** — mobile-first with bottom navigation
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- **React 19** + TypeScript + Vite
+- **TailwindCSS v4** + shadcn/ui
+- **Zustand** for state management (persisted to localStorage)
+- **Framer Motion** for animations
+- **Recharts** for stats visualizations
+- **HashRouter** for GitHub Pages compatibility
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Categories
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+| Category | Puzzles | Icon |
+|---|---|---|
+| Logic & Deduction | 42 | Brain |
+| Probability & Chance | 52 | Dice |
+| Counting & Combinatorics | 18 | Hash |
+| Geometry & Space | 22 | Triangle |
+| Number Theory | 32 | Function |
+| Strategy & Games | 42 | Gamepad |
+| Algebra & Patterns | 27 | Sigma |
+| Tricks & Insights | 34 | Lightbulb |
+| Graphs & Networks | 16 | Network |
+| Infinity & Limits | 22 | Infinity |
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Getting Started
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open [http://localhost:5173/Puzzle-Vault/](http://localhost:5173/Puzzle-Vault/)
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Build
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run build
+```
+
+Output goes to `dist/`.
+
+## PDF Extraction
+
+The puzzles were extracted from the source PDF using a custom pipeline:
+
+```bash
+npx tsx scripts/extract-puzzles.ts
+```
+
+This parses the PDF text, extracts puzzle bodies (pages 8-69), hints (pages 70-82), and solutions (pages 84-418), then assembles them into `public/data/puzzles.json` and `public/data/categories.json`.
+
+Intermediate results are cached in `data/.cache/` for fast re-runs.
+
+## Deployment
+
+Pushes to `main` auto-deploy to GitHub Pages via the workflow in `.github/workflows/deploy.yml`.
+
+## Project Structure
+
+```
+src/
+  components/
+    common/      # CategoryIcon, DifficultyBadge, ConfettiEffect, SearchDialog
+    layout/      # Header, BottomNav, PageTransition, ScrollToTop
+    ui/          # shadcn/ui components
+  hooks/         # usePuzzles, useDailyPuzzle, useTimer, useSearch
+  lib/           # achievements, constants
+  pages/         # HomePage, CategoryPage, PuzzlePage, DailyPuzzlePage,
+                 # StatsPage, BookmarksPage, SettingsPage
+  stores/        # progressStore, dailyStore, settingsStore
+  types/         # puzzle, progress, settings
+public/
+  data/          # puzzles.json, categories.json
+scripts/
+  extract-puzzles.ts  # PDF extraction pipeline
 ```
